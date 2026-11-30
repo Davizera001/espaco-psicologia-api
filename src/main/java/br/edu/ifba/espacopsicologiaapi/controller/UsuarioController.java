@@ -34,7 +34,7 @@ public class UsuarioController {
      * Rota: GET http://localhost:8080/usuarios/findbyid/{id}
      */
     @GetMapping(path = "/findbyid/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> findById(@PathVariable Long id) {
+    public ResponseEntity<?> findById(@PathVariable("id") Long id) {
         try {
             return ResponseEntity.status(HttpStatus.OK)
                     .body(usuarioService.findById(id));
@@ -85,7 +85,7 @@ public class UsuarioController {
      * Rota: DELETE http://localhost:8080/usuarios/delete/{id}
      */
     @DeleteMapping(path = "/delete/{id}")
-    public ResponseEntity<?> delete(@PathVariable Long id) {
+    public ResponseEntity<?> delete(@PathVariable("id") Long id) {
         try {
             usuarioService.delete(id);
             return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
