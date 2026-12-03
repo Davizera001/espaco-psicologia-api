@@ -1,23 +1,20 @@
 package br.edu.ifba.espacopsicologiaapi.service;
 
 import br.edu.ifba.espacopsicologiaapi.entity.Usuario;
+import br.edu.ifba.espacopsicologiaapi.infrastructure.exception.BusinessException;
 import br.edu.ifba.espacopsicologiaapi.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-/**
- * Camada de serviço contendo as regras de negócio para gerenciamento de usuários.
- */
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class UsuarioService implements UsuarioIService {
 
     private final UsuarioRepository usuarioRepository;
-    private static final Logger log = LoggerFactory.getLogger(UsuarioService.class);
 
     @Override
     public List<Usuario> findAll() {
@@ -28,16 +25,16 @@ public class UsuarioService implements UsuarioIService {
     @Override
     public Usuario findById(Long id) {
         return usuarioRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado com ID: " + id));
+                .orElseThrow(() -> new BusinessException("Usuário não encontrado com o ID: " + id));
     }
 
     @Override
     public Usuario save(Usuario usuario) {
         if (usuario == null) {
-            throw new RuntimeException("Dados do usuário não preenchidos.");
+            throw new BusinessException("Dados do usuário não podem ser nulos.");
         }
         if (usuario.getId() != null) {
-            throw new RuntimeException("Usuário já existente no banco de dados.");
+            throw new BusinessException("Usuário já possui ID e não pode ser criado como novo.");
         }
         if (usuario.getStatus() == null || usuario.getStatus().isBlank()) {
             usuario.setStatus("Ativo");
@@ -49,9 +46,9 @@ public class UsuarioService implements UsuarioIService {
     @Override
     public Usuario update(Usuario usuario) {
         if (usuario == null || usuario.getId() == null) {
-            throw new RuntimeException("ID do usuário é obrigatório para atualização.");
+            throw new BusinessException("ID do usuário é obrigatório para atualização.");
         }
-        findById(usuario.getId()); // Garante que o registro existe antes de atualizar
+        findById(usuario.getId());
         log.info("Atualizando usuário ID: {}", usuario.getId());
         return usuarioRepository.save(usuario);
     }
@@ -59,7 +56,7 @@ public class UsuarioService implements UsuarioIService {
     @Override
     public void delete(Long id) {
         Usuario existente = findById(id);
-        log.info("Excluindo usuário ID: {}", id);
+        log.info("Removendo usuário ID: {}", existente.getId());
         usuarioRepository.delete(existente);
     }
 }
