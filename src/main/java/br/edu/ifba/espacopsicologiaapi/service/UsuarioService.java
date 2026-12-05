@@ -6,6 +6,7 @@ import br.edu.ifba.espacopsicologiaapi.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -29,6 +30,7 @@ public class UsuarioService implements UsuarioIService {
     }
 
     @Override
+    @Transactional
     public Usuario save(Usuario usuario) {
         if (usuario == null) {
             throw new BusinessException("Dados do usuário não podem ser nulos.");
@@ -44,6 +46,7 @@ public class UsuarioService implements UsuarioIService {
     }
 
     @Override
+    @Transactional
     public Usuario update(Usuario usuario) {
         if (usuario == null || usuario.getId() == null) {
             throw new BusinessException("ID do usuário é obrigatório para atualização.");
@@ -54,6 +57,7 @@ public class UsuarioService implements UsuarioIService {
     }
 
     @Override
+    @Transactional
     public void delete(Long id) {
         Usuario existente = findById(id);
         log.info("Removendo usuário ID: {}", existente.getId());

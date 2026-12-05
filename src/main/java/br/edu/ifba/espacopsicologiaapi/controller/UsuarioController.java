@@ -6,6 +6,7 @@ import br.edu.ifba.espacopsicologiaapi.dto.UsuarioPutRequestDto;
 import br.edu.ifba.espacopsicologiaapi.entity.Usuario;
 import br.edu.ifba.espacopsicologiaapi.infrastructure.mapper.ObjectMapperUtil;
 import br.edu.ifba.espacopsicologiaapi.service.UsuarioIService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -40,7 +41,7 @@ public class UsuarioController {
     @PostMapping(path = "/save",
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> save(@RequestBody UsuarioPostRequestDto usuarioPostRequestDto) {
+    public ResponseEntity<?> save(@RequestBody @Valid UsuarioPostRequestDto usuarioPostRequestDto) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(objectMapperUtil.map(
                         usuarioService.save(objectMapperUtil.map(usuarioPostRequestDto, Usuario.class)),
@@ -50,7 +51,7 @@ public class UsuarioController {
     @PutMapping(path = "/update",
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> update(@RequestBody UsuarioPutRequestDto usuarioPutRequestDto) {
+    public ResponseEntity<?> update(@RequestBody @Valid UsuarioPutRequestDto usuarioPutRequestDto) {
         return ResponseEntity.status(HttpStatus.OK)
                 .body(objectMapperUtil.map(
                         usuarioService.update(objectMapperUtil.map(usuarioPutRequestDto, Usuario.class)),
