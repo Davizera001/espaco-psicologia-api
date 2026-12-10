@@ -5,10 +5,10 @@ import br.edu.ifba.espacopsicologiaapi.infrastructure.exception.BusinessExceptio
 import br.edu.ifba.espacopsicologiaapi.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -18,9 +18,9 @@ public class UsuarioService implements UsuarioIService {
     private final UsuarioRepository usuarioRepository;
 
     @Override
-    public List<Usuario> findAll() {
-        log.info("Listando todos os usuários cadastrados.");
-        return usuarioRepository.findAll();
+    public Page<Usuario> findAll(Pageable pageable) {
+        log.info("Listando usuários paginados.");
+        return usuarioRepository.findAll(pageable);
     }
 
     @Override

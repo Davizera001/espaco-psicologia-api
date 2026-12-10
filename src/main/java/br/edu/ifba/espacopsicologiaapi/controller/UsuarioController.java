@@ -8,6 +8,8 @@ import br.edu.ifba.espacopsicologiaapi.infrastructure.mapper.ObjectMapperUtil;
 import br.edu.ifba.espacopsicologiaapi.service.UsuarioIService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -23,11 +25,10 @@ public class UsuarioController {
     private final ObjectMapperUtil objectMapperUtil;
 
     @GetMapping(path = "/findall", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> findAll() {
+    public ResponseEntity<Page<UsuarioGetResponseDto>> findAll(Pageable pageable) {
         return ResponseEntity.status(HttpStatus.OK)
-                .body(objectMapperUtil.mapAll(
-                        this.usuarioService.findAll(),
-                        UsuarioGetResponseDto.class));
+                .body(this.usuarioService.findAll(pageable)
+                        .map(c -> objectMapperUtil.map(c, UsuarioGetResponseDto.class)));
     }
 
     @GetMapping(path = "/findbyid/{id}", produces = MediaType.APPLICATION_JSON_VALUE)
